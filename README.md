@@ -28,6 +28,8 @@ Still trusted: the Lean 4.33.1 kernel, Mathlib at the pinned commit, `leanchecke
 - **`verify.yml`**: runs hourly. Records how many of the 8,490 required shards the Omega Institute has published (`results/status.txt`). Once all are published, it runs the full restore, fresh kernel replay and axiom audit once, and writes `results/FINAL`.
 - **`build-missing.yml`**: one attempt started on 2026-11-20 without waiting: restore the published shards, **compile the unpublished rest locally** (`./verify --build-missing Main`), then replay and audit. It may hit the 6-hour job limit or run out of memory or disk; the reason is recorded in `results-build-missing/FINAL` either way.
 
+**Why this repository's own replay has not finished (31 Dec 2026):** since 29 Nov 2026 the Omega Institute has published 8,488 of the 8,490 required shards (`results/status.txt`), and the last two have not appeared. Its repository now calls itself a replay archive for the original release and does not accept issues. The `build-missing` attempt of 20 Nov ended with `failure` (`results-build-missing/job_result.txt`) and left no `FINAL` file. So `verify.yml` keeps waiting and no fresh replay or axiom audit has been written here; none is expected unless the two shards appear. The proof itself has meanwhile been checked in full by others (see the status above, e.g. Sutherland and Rubinstein); this gap concerns only this repository's own re-run.
+
 Permissions: the jobs that run Lean code have read-only access to this repository. Only the final `record` job, which commits result files, can write.
 
 ## Static findings (2026-11-20)
